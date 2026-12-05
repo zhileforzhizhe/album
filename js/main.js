@@ -10,6 +10,8 @@
   function applyThemeClass() {
     var light = !doc.documentElement.classList.contains('dark');
     doc.documentElement.classList.toggle('light-lb', light);
+    var meta = doc.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', light ? '#FAFAF7' : '#131312');
   }
   applyThemeClass();
   if (themeBtn) themeBtn.addEventListener('click', function () {
