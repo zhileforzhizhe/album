@@ -216,39 +216,83 @@ html.dark .ic-moon { display: none; }
 }
 .dl-btn:hover .dl-meta { color: inherit; opacity: .75; }
 
-/* ================= 照片瀑布流 ================= */
-.masonry {
-  column-count: 3;
-  column-gap: 14px;
+/* ================= 照片网格（横向排序：第一行 1、2，第二行 3、4） ================= */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
 }
-.masonry .ph {
+.grid .ph {
   position: relative;
   display: block;
-  margin-bottom: 14px;
-  break-inside: avoid;
   border: 1px solid var(--line);
   background: var(--panel);
   overflow: hidden;
   cursor: zoom-in;
+  padding: 0;
   transition: border-color .3s;
 }
-.masonry .ph img {
-  width: 100%; height: auto;
+.grid .ph img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
   opacity: 0;
   transition: opacity .5s ease, transform .6s cubic-bezier(.2,.7,.2,1);
 }
-.masonry .ph img.ld { opacity: 1; }
-.masonry .ph:hover img { transform: scale(1.035); }
-.masonry .ph::after {
+.grid .ph img.ld { opacity: 1; }
+.grid .ph:hover img { transform: scale(1.035); }
+.grid .ph::after {
   content: "";
   position: absolute; inset: 0;
   border: 1px solid transparent;
   transition: border-color .3s;
   pointer-events: none;
 }
-.masonry .ph:hover::after { border-color: var(--ink); }
-@media (max-width: 860px) { .masonry { column-count: 2; } }
-@media (max-width: 480px) { .masonry { column-count: 2; column-gap: 10px; } .masonry .ph { margin-bottom: 10px; } }
+.grid .ph:hover::after { border-color: var(--ink); }
+@media (max-width: 860px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .grid { gap: 10px; } }
+
+/* ================= 限高展开 ================= */
+.clip {
+  position: relative;
+  overflow: hidden;
+  transition: max-height .55s cubic-bezier(.2,.7,.2,1);
+}
+.clip.clipped::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0;
+  height: 86px;
+  background: linear-gradient(to bottom, rgba(19, 19, 18, 0), var(--bg));
+  pointer-events: none;
+}
+.clip-toggle {
+  display: block; width: 100%;
+  margin-top: 18px; padding: 12px 16px;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--sub);
+  font-family: var(--mono); font-size: 13px; letter-spacing: .14em;
+  cursor: pointer;
+  transition: border-color .25s, color .25s;
+}
+.clip-toggle:hover { border-color: var(--ink); color: var(--ink); }
+
+/* 展开期间常驻的悬浮收起按钮 */
+.collapse-pill {
+  position: fixed; left: 50%; bottom: 26px; z-index: 1080;
+  transform: translateX(-50%) translateY(16px);
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 11px 22px;
+  background: var(--ink); color: var(--bg);
+  border: 1px solid var(--ink); border-radius: 999px;
+  font-family: var(--mono); font-size: 13px; letter-spacing: .1em;
+  cursor: pointer;
+  opacity: 0; pointer-events: none;
+  box-shadow: 0 10px 30px rgba(26, 26, 26, .28);
+  transition: opacity .3s, transform .3s cubic-bezier(.2,.7,.2,1);
+}
+.collapse-pill.show { opacity: 1; pointer-events: auto; transform: translateX(-50%); }
+.collapse-pill:hover { transform: translateX(-50%) translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { .clip { transition: none; } }
 
 /* ================= 页脚 ================= */
 .foot {
@@ -272,6 +316,7 @@ html.dark .ic-moon { display: none; }
 #lightbox {
   position: fixed; inset: 0; z-index: 1100;
   display: none;
+  touch-action: none;   /* 缩放平移自己接管，防止浏览器手势干扰 */
 }
 #lightbox.open { display: block; }
 .lb-backdrop {
@@ -295,11 +340,14 @@ html.light-lb .lb-backdrop { background: rgba(245, 245, 242, .96); }
   object-fit: contain;
   border: 1px solid rgba(255,255,255,.14);
   opacity: 0;
-  transform: scale(.985);
-  transition: opacity .35s ease, transform .35s ease;
+  transition: opacity .35s ease;
+  will-change: transform;
+  transform-origin: center center;
 }
 html.light-lb #lb-img { border-color: rgba(0,0,0,.12); }
-#lightbox.open.lb-ready #lb-img { opacity: 1; transform: none; }
+/* 缩放/平移时由 JS 直接写 transform（无过渡，跟手）；程序性归位时临时加过渡 */
+#lb-img.anim { transition: opacity .35s ease, transform .3s cubic-bezier(.2,.7,.2,1); }
+#lightbox.open.lb-ready #lb-img { opacity: 1; }
 .lb-cap {
   margin-top: 18px;
   font-family: var(--mono);

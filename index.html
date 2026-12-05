@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>yy的相册</title>
-<meta name="description" content="yy 的相册 — 两本相册，一些被快门留住的瞬间">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231A1A1A'/%3E%3Ctext x='50' y='70' font-size='58' font-family='monospace' fill='%23FAFAF7' text-anchor='middle'%3Ey%3C/text%3E%3C/svg%3E">
+<title>zysher的影集</title>
+<meta name="description" content="zysher 的影集 — 两本相册，一些被快门留住的瞬间">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231A1A1A'/%3E%3Ctext x='50' y='71' font-size='52' font-family='monospace' fill='%23FAFAF7' text-anchor='middle'%3E影%3C/text%3E%3C/svg%3E">
 <meta name="theme-color" content="#131312">
 <script>document.documentElement.classList.add('js');</script>
 <script>try{if(localStorage.getItem('theme')!=='light')document.documentElement.classList.add('dark')}catch(e){document.documentElement.classList.add('dark')}</script>
-<link rel="stylesheet" href="css/style.css?v=1">
+<link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body id="top">
 
@@ -18,10 +18,11 @@
 <div id="progress"></div>
 
 <nav id="nav">
-  <a class="logo" href="#top">zysher<span class="logo-sub">/ 相册</span></a>
+  <a class="logo" href="#top">zysher<span class="logo-sub">/ 影集</span></a>
   <ul id="nav-links">
     <li><a href="#album1">相册一</a></li>
     <li><a href="#album2">相册二</a></li>
+    <li><a href="https://zhileforzhizhe.github.io/zysher-homepage/" class="back-home">返回主站</a></li>
   </ul>
   <div class="nav-side">
     <button id="theme-btn" aria-label="切换深浅色" type="button">
@@ -35,8 +36,8 @@
 <!-- ===== 首屏 ===== -->
 <header class="hero">
   <div class="hero-inner">
-    <h1 class="title" aria-label="yy">
-      <span class="ltr" data-d="1">y</span><span class="ltr" data-d="2">y</span>
+    <h1 class="title" aria-label="影集">
+      <span class="ltr" data-d="1">影</span><span class="ltr" data-d="2">集</span>
     </h1>
     <p class="hero-line">一些被快门留住的瞬间。</p>
     <p class="hero-meta">两本相册&nbsp;·&nbsp;认真记录的时间</p>
@@ -61,7 +62,10 @@
         <span class="dl-meta" id="dl-meta-album1"></span>
       </a>
     </div>
-    <div class="masonry" id="grid-album1"></div>
+    <div class="clip reveal" data-clip="620">
+      <div class="grid" id="grid-album1"></div>
+    </div>
+    <button class="clip-toggle reveal" type="button" data-expand="展开相册一" data-collapse="收起相册一">展开相册一</button>
   </section>
 
   <!-- ===== 相册二 ===== -->
@@ -77,7 +81,10 @@
         <span class="dl-meta" id="dl-meta-album2"></span>
       </a>
     </div>
-    <div class="masonry" id="grid-album2"></div>
+    <div class="clip reveal" data-clip="620">
+      <div class="grid" id="grid-album2"></div>
+    </div>
+    <button class="clip-toggle reveal" type="button" data-expand="展开相册二" data-collapse="收起相册二">展开相册二</button>
   </section>
 
 </main>
@@ -85,7 +92,7 @@
 <footer class="foot">
   <p class="foot-line">照片就在这里，想看的时候随时来。</p>
   <p class="foot-meta">
-    <a href="https://zhileforzhizhe.github.io/zysher-homepage/" target="_blank" rel="noopener">zysher 的个人小站</a>
+    <a href="https://zhileforzhizhe.github.io/zysher-homepage/">zysher 的个人小站</a>
     <span class="foot-sep">·</span>
     <span>© 2026 zysher</span>
   </p>
@@ -110,6 +117,6 @@
 </div>
 
 <script src="data.js?v=2"></script>
-<script src="js/main.js?v=2"></script>
+<script src="js/main.js?v=3"></script>
 </body>
 </html>
