@@ -78,6 +78,10 @@
       img.src = it.t;
       img.alt = a.title + ' · ' + (pi + 1);
       img.addEventListener('load', function () { img.classList.add('ld'); });
+      /* OSS 加载失败时切回仓库本地图 */
+      img.addEventListener('error', function () {
+        if (it.tl && img.getAttribute('src') !== it.tl) img.src = it.tl;
+      });
       if (it.w && it.h) img.style.aspectRatio = it.w + ' / ' + it.h;
       cell.appendChild(img);
       flat.push({ a: ai, p: pi, el: cell });
@@ -102,6 +106,7 @@
     var f = flat[i];
     var it = itemOf(i);
     lb.classList.remove('lb-ready');
+    lbImg.setAttribute('data-fb', it.vl || '');
     lbImg.src = it.v;
     lbImg.alt = ALBUMS[f.a].title + ' · ' + (f.p + 1);
     if (lbCap) lbCap.textContent = ALBUMS[f.a].title + ' · ' + (f.p + 1) + ' / ' + ALBUMS[f.a].items.length;
@@ -109,6 +114,7 @@
     lb.classList.toggle('lb-single', ALBUMS[f.a].items.length < 2);
     var pre = new Image();
     pre.onload = function () { if (cur === i) lb.classList.add('lb-ready'); };
+    pre.onerror = function () { if (cur === i) lb.classList.add('lb-ready'); };
     pre.src = it.v;
   }
   function openLb(i) {
@@ -142,6 +148,11 @@
   var lbClose = lb && lb.querySelector('.lb-close');
   var lbPrev = lb && lb.querySelector('.lb-prev');
   var lbNext = lb && lb.querySelector('.lb-next');
+  /* 灯箱大图加载失败时切回仓库本地图 */
+  if (lbImg) lbImg.addEventListener('error', function () {
+    var fb = lbImg.getAttribute('data-fb');
+    if (fb && lbImg.getAttribute('src') !== fb) lbImg.src = fb;
+  });
   if (lbClose) lbClose.addEventListener('click', closeLb);
   if (lbPrev) lbPrev.addEventListener('click', function (e) { e.stopPropagation(); step(-1); });
   if (lbNext) lbNext.addEventListener('click', function (e) { e.stopPropagation(); step(1); });
