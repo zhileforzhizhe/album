@@ -166,6 +166,15 @@ html.dark .ic-moon { display: none; }
   color: var(--faint);
   letter-spacing: .28em;
 }
+.back-home-btn {
+  display: inline-flex; align-items: center; gap: 9px;
+  margin-top: 42px; padding: 11px 26px;
+  border: 1px solid var(--line); border-radius: 999px;
+  color: var(--sub);
+  font-family: var(--mono); font-size: 13px; letter-spacing: .12em;
+  transition: border-color .25s, color .25s, transform .25s, background-color .25s;
+}
+.back-home-btn:hover { border-color: var(--ink); color: var(--ink); transform: translateY(-2px); }
 .scroll-down {
   position: absolute; bottom: 34px; left: 50%;
   transform: translateX(-50%);
